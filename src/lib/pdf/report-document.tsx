@@ -439,6 +439,7 @@ export type PdfReportData = {
   reportDateRange: string;
   // Penanda tangan
   picMentorName: string;
+  hrdName: string;
   // Data
   attendance: PdfAttendanceSummary;
   logs: PdfFlatLog[];
@@ -722,6 +723,9 @@ export function ReportDocument({
               <View style={s.signatureBox}>
                 <Text style={s.signatureRole}>{PDF_SIGNER_2_LABEL}</Text>
                 <View style={s.signatureLine} />
+                {data.hrdName ? (
+                  <Text style={s.signatureName}>{data.hrdName}</Text>
+                ) : null}
               </View>
             </View>
           </View>

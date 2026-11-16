@@ -22,6 +22,7 @@ const data: PdfReportData = {
   workSchedule: "08:00 – 17:00 WIB",
   reportDateRange: "Semua tanggal",
   picMentorName: "Budi Santoso",
+  hrdName: "Siti Rahmawati",
   attendance: { hadir: 3, izin: 0, sakit: 0, total: 3 },
   logs: [],
   logCount: 0,

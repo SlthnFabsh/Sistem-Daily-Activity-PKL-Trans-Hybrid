@@ -229,6 +229,21 @@ export async function GET(req: NextRequest) {
   const picMentor =
     placement?.division?.mentors?.[0]?.user?.name ?? "";
 
+  // Nama HRD penanda tangan: pakai akun HRD yang sedang login bila ada,
+  // jika tidak ambil akun HRD aktif pertama.
+  const hrdUser =
+    user.role === "HRD"
+      ? await prisma.user.findUnique({
+          where: { id: user.id },
+          select: { name: true },
+        })
+      : await prisma.user.findFirst({
+          where: { role: "HRD", isActive: true },
+          orderBy: { name: "asc" },
+          select: { name: true },
+        });
+  const hrdName = hrdUser?.name ?? "";
+
   const readPublicImage = (filename: string) => {
     try {
       const imagePath = path.join(process.cwd(), "public", filename);
@@ -257,6 +272,7 @@ export async function GET(req: NextRequest) {
       : "-",
     reportDateRange,
     picMentorName: picMentor,
+    hrdName,
     attendance,
     logs: flatLogs,
     logCount: logs.length,

@@ -9,6 +9,7 @@ import {
   History,
   KeyRound,
   MapPin,
+  User,
   Users,
   type LucideIcon,
 } from "lucide-react";
@@ -36,6 +37,7 @@ export const iconMap: Record<string, LucideIcon> = {
   "map-pin": MapPin,
   eye: Eye,
   "key-round": KeyRound,
+  user: User,
 };
 
 export const NAV_ITEMS: Record<Role, NavItem[]> = {
@@ -51,7 +53,7 @@ export const NAV_ITEMS: Record<Role, NavItem[]> = {
     { href: "/mentor/absensi", label: "Absensi Siswa", short: "Absensi", icon: "calendar-check" },
     { href: "/mentor/log", label: "Log Siswa", short: "Log", icon: "clipboard-list" },
     { href: "/mentor/laporan", label: "Laporan", icon: "file-text" },
-    { href: "/settings/password", label: "Ganti Password", short: "Password", icon: "key-round" },
+    { href: "/profile", label: "Profil Saya", short: "Profil", icon: "user" },
   ],
   HRD: [
     { href: "/hrd/penempatan", label: "Penempatan", icon: "map-pin" },
@@ -61,7 +63,7 @@ export const NAV_ITEMS: Record<Role, NavItem[]> = {
     { href: "/hrd/laporan", label: "Laporan", icon: "file-text" },
     { href: "/hrd/pic", label: "Pembimbing", short: "Pembimbing", icon: "users" },
     { href: "/hrd/siswa", label: "Siswa", short: "Siswa", icon: "graduation-cap" },
-    { href: "/settings/password", label: "Ganti Password", short: "Password", icon: "key-round" },
+    { href: "/profile", label: "Profil Saya", short: "Profil", icon: "user" },
   ],
   SUPERADMIN: [
     { href: "/superadmin/pengguna", label: "Pengguna", icon: "users" },

@@ -2,7 +2,10 @@
 
 import { useActionForm } from "@/lib/use-action-form";
 import { useActionFeedback } from "@/lib/use-action-feedback";
-import { changePassword, requestPasswordReset } from "./actions";
+import {
+  changePassword,
+  requestPasswordReset,
+} from "@/app/(app)/settings/password/actions";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
